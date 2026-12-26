@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MPDD 2025 | MPDD Challenge</title>
+<meta name="description" content="The First MPDD Challenge at ACM Multimedia 2025: dataset, tracks, baseline and results.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="y2025">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../index.html">MPDD Challenge</a>
+<nav aria-label="Main"><a href="../index.html">Home</a><a href="../2025/index.html" aria-current="page">2025</a><a href="../2026/index.html">2026</a><a href="../index.html#access">Get the data</a><a href="https://github.com/hacilab/MPDD-Datasets">Code</a></nav>
+</div></header>
+<main id="main">
+<div class="yearhero"><div class="wrap"><h1>MPDD 2025</h1><p class="sub">The First Multimodal Personality-Aware Depression Detection Challenge, ACM Multimedia 2025</p><p class="lead">Depression detection from audio and video in older and younger adults, informed by personality and background.</p><div class="btns"><a class="btn main" href="#access">Get the data</a><a class="btn" href="https://dl.acm.org/doi/10.1145/3746027.3762020">Paper</a><a class="btn" href="https://github.com/hacilab/MPDD-Datasets/tree/main/MPDD-2025">Code</a><a class="btn" href="#cite">Cite</a></div></div></div>
+<div class="wrap cols"><nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><ul><li><a href="#overview">Overview</a></li><li><a href="#dataset">Dataset</a></li><li><a href="#tracks">Tracks and tasks</a></li><li><a href="#metrics">Evaluation metrics</a></li><li><a href="#baseline">Baseline and resources</a></li><li><a href="#access">Get the data</a></li><li><a href="#rules">Rules</a></li><li><a href="#dates">Dates</a></li><li><a href="#paper-submission">Paper submission</a></li><li><a href="#organization">Organization</a></li><li><a href="#cite">Cite</a></li></ul></details></nav>
+<div class="content"><section id="overview"><h2>Overview</h2>
+<p>The first MPDD Challenge asked participants to detect depression from audio and video while taking individual differences into account: personality traits, age, gender and health conditions. It covered both young adults and the elderly, a group that earlier datasets largely overlooked.</p>
+<p>The challenge has ended. The dataset is still available on request.</p>
+</section>
+<section id="dataset"><h2>Dataset</h2>
+<figure class="plain"><img src="../assets/figures/mpdd-2025-overview.jpg" width="1853" height="779" alt="Overview of MPDD-Elderly and MPDD-Young: subjects, data collection, annotations, modalities and tasks, above grids of participants with pixelated faces."><figcaption>Overview of the MPDD 2025 dataset. Figure 1 of the <a href="https://arxiv.org/abs/2505.10034">challenge paper</a>.</figcaption></figure>
+<h3>MPDD-Elderly</h3>
+<p>Older adults with underlying medical conditions, recorded in a hospital during semi-structured interviews. Annotations include PHQ-9 and HAMD-24 scores, Big Five-10 personality traits, disease category, financial stress and the number of family members living together.</p>
+<h3>MPDD-Young</h3>
+<p>Young adults recorded during a self-introduction and two text-reading tasks. Annotations include PHQ-9 scores, Big Five-10 personality traits, age, gender and native place.</p>
+<div class="scroll" tabindex="0"><table class=""><thead><tr><th scope="col">Subset</th><th scope="col">Average age</th><th scope="col">Male</th><th scope="col">Female</th><th scope="col">Training samples</th><th scope="col">Test samples</th></tr></thead><tbody>
+<tr><th scope="row">MPDD-Elderly</th><td>62.78 ± 11.02</td><td>50.00%</td><td>50.00%</td><td>337</td><td>227</td></tr>
+<tr><th scope="row">MPDD-Young</th><td>20.05 ± 2.23</td><td>51.82%</td><td>48.18%</td><td>264</td><td>264</td></tr>
+</tbody></table></div>
+<p class="note">Samples are counted after sliding-window segmentation, and the counts are the same for 1-second and 5-second windows. Splits follow subject IDs, so no participant appears in both training and test data.</p>
+</section>
+<section id="tracks"><h2>Tracks and tasks</h2>
+<div class="scroll" tabindex="0"><table class=""><thead><tr><th scope="col">Track</th><th scope="col">Subset</th><th scope="col">Classification tasks</th></tr></thead><tbody>
+<tr><th scope="row">Track 1</th><td>MPDD-Elderly</td><td>Binary, ternary, quinary</td></tr>
+<tr><th scope="row">Track 2</th><td>MPDD-Young</td><td>Binary, ternary</td></tr>
+</tbody></table></div>
+<ul><li><strong>Binary:</strong> normal, depressed</li><li><strong>Ternary:</strong> normal, mildly depressed, severely depressed</li><li><strong>Quinary:</strong> normal, mildly depressed, moderately depressed, moderately severe, severe</li></ul>
+</section>
+<section id="metrics"><h2>Evaluation metrics</h2>
+<p>Models are scored on accuracy (Acc) and F1. For each task, the final Acc and F1 are the averages of their weighted and unweighted versions. Track scores then average over all tasks in the track:</p>
+<div class="math"><math display="block"><msub><mi>Acc</mi><mtext>track</mtext></msub><mo>=</mo><mtext>average of Acc over tasks</mtext></math>
+<math display="block"><msub><mi>F1</mi><mtext>track</mtext></msub><mo>=</mo><mtext>average of F1 over tasks</mtext></math>
+<math display="block"><mtext>Score</mtext><mo>=</mo><mfrac><mrow><msub><mi>Acc</mi><mtext>track</mtext></msub><mo>+</mo><msub><mi>F1</mi><mtext>track</mtext></msub></mrow><mn>2</mn></mfrac></math></div>
+</section>
+<section id="baseline"><h2>Baseline and resources</h2>
+<ul><li><strong>Paper:</strong> <a href="https://dl.acm.org/doi/10.1145/3746027.3762020">ACM Digital Library</a> or <a href="https://arxiv.org/abs/2505.10034">arXiv</a></li><li><strong>Code:</strong> <a href="https://github.com/hacilab/MPDD-Datasets/tree/main/MPDD-2025">MPDD-2025 on GitHub</a></li><li><strong>Extracted features:</strong> <a href="https://drive.google.com/drive/folders/1k9zrSyuNVrRUa0NxuZZkxJVzEjDcniVH?usp=sharing">Google Drive</a>, after you have sent the signed agreement</li><li><strong>Evaluation after the challenge:</strong> CodaLab <a href="https://codalab.lisn.upsaclay.fr/competitions/23192">Track 1</a> and <a href="https://codalab.lisn.upsaclay.fr/competitions/23193">Track 2</a></li></ul>
+<figure class="plain"><img src="../assets/figures/mpdd-2025-baseline.png" width="1268" height="326" alt="Baseline model: visual and acoustic encoders feed a transformer network. The personalized feature is added before the depression classifier."><figcaption>The baseline model.</figcaption></figure>
+<h3>Baseline results</h3><div class="scroll" tabindex="0"><table class="num"><thead><tr><th scope="col">Window</th><th scope="col">Task</th><th scope="col">Audio</th><th scope="col">Visual</th><th scope="col">W-Acc</th><th scope="col">U-Acc</th><th scope="col">W-F1</th><th scope="col">U-F1</th><th scope="col">W-Acc + PF</th><th scope="col">U-Acc + PF</th><th scope="col">W-F1 + PF</th><th scope="col">U-F1 + PF</th></tr></thead><tbody>
+<tr class="group"><th scope="colgroup" colspan="12">MPDD-Elderly</th></tr><tr><th scope="row">1 s</th><td>Binary</td><td>MFCC</td><td>OpenFace</td><td>69.37</td><td>83.33</td><td>82.60</td><td>70.89</td><td>85.40</td><td>84.62</td><td>85.71</td><td>79.13</td></tr>
+<tr><th scope="row">1 s</th><td>Ternary</td><td>OpenSMILE</td><td>ResNet</td><td>48.93</td><td>55.13</td><td>54.35</td><td>49.14</td><td>55.49</td><td>56.41</td><td>56.48</td><td>55.64</td></tr>
+<tr><th scope="row">1 s</th><td>Quinary</td><td>OpenSMILE</td><td>DenseNet</td><td>42.45</td><td>66.67</td><td>63.85</td><td>44.00</td><td>45.79</td><td>69.23</td><td>66.26</td><td>46.66</td></tr>
+<tr><th scope="row">5 s</th><td>Binary</td><td>OpenSMILE</td><td>ResNet</td><td>67.94</td><td>76.92</td><td>77.90</td><td>66.15</td><td>75.40</td><td>80.77</td><td>81.75</td><td>72.37</td></tr>
+<tr><th scope="row">5 s</th><td>Ternary</td><td>Wav2Vec</td><td>OpenFace</td><td>46.58</td><td>50.00</td><td>50.88</td><td>47.59</td><td>59.62</td><td>57.69</td><td>58.22</td><td>59.37</td></tr>
+<tr><th scope="row">5 s</th><td>Quinary</td><td>MFCC</td><td>DenseNet</td><td>56.98</td><td>75.64</td><td>73.49</td><td>56.83</td><td>57.71</td><td>78.21</td><td>75.62</td><td>58.40</td></tr>
+<tr class="group"><th scope="colgroup" colspan="12">MPDD-Young</th></tr><tr><th scope="row">1 s</th><td>Binary</td><td>Wav2Vec</td><td>OpenFace</td><td>56.06</td><td>56.06</td><td>55.23</td><td>55.23</td><td>63.64</td><td>63.64</td><td>59.96</td><td>59.96</td></tr>
+<tr><th scope="row">1 s</th><td>Ternary</td><td>MFCC</td><td>DenseNet</td><td>42.63</td><td>48.48</td><td>47.95</td><td>43.72</td><td>49.66</td><td>51.52</td><td>51.86</td><td>51.62</td></tr>
+<tr><th scope="row">5 s</th><td>Binary</td><td>OpenSMILE</td><td>ResNet</td><td>60.61</td><td>60.61</td><td>60.02</td><td>60.02</td><td>62.12</td><td>62.12</td><td>62.11</td><td>62.11</td></tr>
+<tr><th scope="row">5 s</th><td>Ternary</td><td>MFCC</td><td>DenseNet</td><td>41.29</td><td>42.42</td><td>42.82</td><td>39.38</td><td>41.71</td><td>50.00</td><td>48.18</td><td>41.31</td></tr>
+</tbody></table></div>
+<p class="note">All values are percentages. W is weighted, U is unweighted, and PF means personalized features. Source: <a href="https://arxiv.org/abs/2505.10034">arXiv version of the paper</a>.</p>
+</section>
+<section id="access"><h2>Get the data</h2>
+<ol class="steps">
+<li><h3>Read the license agreement</h3><p>Download the <a href="https://github.com/hacilab/MPDD-Datasets/blob/main/MPDD_Dataset_License_Agreement.pdf">MPDD Dataset License Agreement (PDF)</a> and read the terms.</p></li>
+<li><h3>Sign it by hand</h3><p>The signatory must be a full-time faculty member or researcher.</p></li>
+<li><h3>Email it to us</h3><p>Send the signed agreement to <a href="mailto:sstcneu@163.com">sstcneu@163.com</a>, with <a href="mailto:fuchangzeng@qhd.neu.edu.cn">fuchangzeng@qhd.neu.edu.cn</a> in CC. Mention MPDD 2025 in the message.</p></li>
+<li><h3>Open the data after approval</h3><p>Use the <a href="https://drive.google.com/drive/folders/1k9zrSyuNVrRUa0NxuZZkxJVzEjDcniVH?usp=sharing">Google Drive folder</a>. It holds extracted features and not raw recordings.</p></li>
+</ol>
+<p>The data is for academic research only. Do not redistribute it, use it commercially, or try to identify participants.</p>
+</section>
+<section id="rules"><h2>Rules</h2>
+<ul><li>Pre-trained weights from open-source datasets or models are allowed.</li><li>Private or in-house datasets may not be used for pre-training.</li><li>Each team may submit at most five times per sub-challenge. A submission includes test predictions, the model, and its checkpoints or weights.</li><li>The final ranking uses each team’s final test results.</li><li>Submitted models must be fully reproducible from materials that all teams can access.</li><li>The organizers do not compete. They re-evaluate the best systems in each sub-challenge.</li><li>The challenge is open to researchers from any organization worldwide.</li></ul>
+</section>
+<section id="dates"><h2>Dates</h2>
+<p>All deadlines are in Anywhere on Earth (AoE) time.</p><div class="scroll" tabindex="0"><table class="dates"><thead><tr><th scope="col">Event</th><th scope="col">Date</th></tr></thead><tbody>
+<tr><th scope="row">Website launch and call for participation</th><td>March 1, 2025</td></tr>
+<tr><th scope="row">Registration opens; training and validation sets released</th><td>March 5, 2025</td></tr>
+<tr><th scope="row">Baseline system and code released</th><td>March 15, 2025</td></tr>
+<tr><th scope="row">Test set and submission site released</th><td>May 15, 2025</td></tr>
+<tr><th scope="row">Results submission deadline</th><td>June 15, 2025</td></tr>
+<tr><th scope="row">Paper invitation decision</th><td>June 30, 2025</td></tr>
+<tr><th scope="row">Paper submission deadline</th><td>July 20, 2025</td></tr>
+<tr><th scope="row">Paper acceptance notification</th><td>August 1, 2025</td></tr>
+<tr><th scope="row">Camera-ready deadline</th><td>August 11, 2025</td></tr>
+</tbody></table></div>
+</section>
+<section id="paper-submission"><h2>Paper submission</h2>
+<p>Submissions are closed. These were the guidelines for the <a href="https://openreview.net/group?id=acmmm.org/ACMMM/2025/Workshop/MPDD">2025 OpenReview venue</a>.</p>
+<ul><li>Papers use the ACM double-column template, with up to 6 pages of content and 2 further pages for references only. Appendices are not accepted.</li><li>Review is single-blind, with at least two reviewers. Selection considers both challenge results and technical quality.</li><li>Accepted papers appear in the ACM Multimedia 2025 proceedings. See the <a href="https://acmmm2025.org/call-for-grand-challenge-participation/">Grand Challenge call</a>.</li><li>Each team submits one paper, and each author appears on one paper. Teams in both tracks report both results in the same paper.</li></ul>
+</section>
+<section id="organization"><h2>Organization</h2>
+<h3>Organizers</h3><ul class="people"><li><img src="../assets/people/changzeng-fu.jpg" alt="" width="96" height="96" loading="lazy"><strong>Changzeng Fu</strong><span>Northeastern University, China / Osaka University, Japan</span></li><li><img src="../assets/people/shiqi-zhao.jpg" alt="" width="96" height="96" loading="lazy"><strong>Shiqi Zhao</strong><span>Northeastern University, China</span></li><li><img src="../assets/people/jiadong-wang.jpg" alt="" width="96" height="96" loading="lazy"><strong>Jiadong Wang</strong><span>Technical University of Munich, Germany</span></li><li><img src="../assets/people/siyang-song.jpg" alt="" width="96" height="96" loading="lazy"><strong>Siyang Song</strong><span>University of Cambridge, UK</span></li><li><img src="../assets/people/zhaojie-luo.jpg" alt="" width="96" height="96" loading="lazy"><strong>Zhaojie Luo</strong><span>Southeast University, China</span></li><li><img src="../assets/people/mingyue-niu.jpg" alt="" width="96" height="96" loading="lazy"><strong>Mingyue Niu</strong><span>Yanshan University, China</span></li><li><img src="../assets/people/wenbo-shi.jpg" alt="" width="96" height="96" loading="lazy"><strong>Wenbo Shi</strong><span>Northeastern University, China</span></li><li><img src="../assets/people/junfeng-yao.jpg" alt="" width="96" height="96" loading="lazy"><strong>Junfeng Yao</strong><span>Xiamen University, China</span></li><li><img src="../assets/people/yuliang-zhao.jpg" alt="" width="96" height="96" loading="lazy"><strong>Yuliang Zhao</strong><span>Northeastern University, China</span></li><li><img src="../assets/people/chaoran-liu.jpg" alt="" width="96" height="96" loading="lazy"><strong>Chaoran Liu</strong><span>National Information Institute, Japan / RIKEN, Japan</span></li><li><img src="../assets/people/yuichiro-yoshikawa.jpg" alt="" width="96" height="96" loading="lazy"><strong>Yuichiro Yoshikawa</strong><span>Osaka University, Japan</span></li><li><img src="../assets/people/bjorn-schuller.jpg" alt="" width="96" height="96" loading="lazy"><strong>Björn Schuller</strong><span>Technical University of Munich, Germany / Imperial College London, UK</span></li><li><img src="../assets/people/hiroshi-ishiguro.jpg" alt="" width="96" height="96" loading="lazy"><strong>Hiroshi Ishiguro</strong><span>Osaka University, Japan</span></li></ul><h3>Contributors</h3><ul class="people"><li><img src="../assets/people/kaifeng-su.jpg" alt="" width="96" height="96" loading="lazy"><strong>Kaifeng Su</strong><span>Northeastern University, China</span></li><li><img src="../assets/people/yikai-su.jpg" alt="" width="96" height="96" loading="lazy"><strong>Yikai Su</strong><span>Northeastern University, China</span></li><li><img src="../assets/people/fengkui-qian.jpg" alt="" width="96" height="96" loading="lazy"><strong>Fengkui Qian</strong><span>Northeastern University, China</span></li><li><img src="../assets/people/zelin-fu.jpg" alt="" width="96" height="96" loading="lazy"><strong>Zelin Fu</strong><span>Northeastern University, China</span></li><li><img src="../assets/people/xinhe-kuang.jpg" alt="" width="96" height="96" loading="lazy"><strong>Xinhe Kuang</strong><span>Northeastern University, China</span></li><li><img src="../assets/people/jiacheng-dong.jpg" alt="" width="96" height="96" loading="lazy"><strong>Jiacheng Dong</strong><span>Northeastern University, China</span></li><li><img src="../assets/people/qi-zhang.jpg" alt="" width="96" height="96" loading="lazy"><strong>Qi Zhang</strong><span>Northeastern University, China</span></li><li><img src="../assets/people/yixuan-zhang.jpg" alt="" width="96" height="96" loading="lazy"><strong>Yixuan Zhang</strong><span>Northeastern University, China</span></li></ul>
+</section>
+<section id="cite"><h2>Cite</h2>
+<div class="bib"><button type="button" class="copy">Copy BibTeX</button><pre tabindex="0">@inproceedings{fu2025mpdd,
+  title     = {The First {MPDD} Challenge: Multimodal Personality-aware Depression Detection},
+  author    = {Fu, Changzeng and Fu, Zelin and Zhang, Qi and Kuang, Xinhe and Dong, Jiacheng and Su, Kaifeng and Su, Yikai and Shi, Wenbo and Yao, Junfeng and Zhao, Yuliang and Zhao, Shiqi and Wang, Jiadong and Song, Siyang and Liu, Chaoran and Yoshikawa, Yuichiro and Schuller, Bj{\&quot;o}rn and Ishiguro, Hiroshi},
+  booktitle = {Proceedings of the 33rd ACM International Conference on Multimedia},
+  pages     = {13924--13929},
+  year      = {2025},
+  doi       = {10.1145/3746027.3762020}
+}</pre></div>
+</section>
+</div></div>
+</main>
+<footer><div class="wrap">
+<p>MPDD Challenge Organizing Committee, HACI research group, Northeastern University, China</p>
+<p><a href="mailto:sstcneu@163.com">sstcneu@163.com</a>, <a href="mailto:fuchangzeng@qhd.neu.edu.cn">fuchangzeng@qhd.neu.edu.cn</a></p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
